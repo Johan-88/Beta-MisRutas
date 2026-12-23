@@ -10,7 +10,7 @@ Navegador y cuaderno de rutas para moto, en Android. Te guía con voz, busca car
 
 > **Es una versión de prueba**: puede tener fallos. Si encuentras uno, di qué estabas haciendo, el modelo de móvil y su versión de Android, y añade una captura si puedes.
 
-**Descargar:** [MisRutas-beta-62.apk](MisRutas-beta-62.apk) · 23/12/2026
+**Descargar:** [MisRutas-beta-63.apk](MisRutas-beta-63.apk) · 23/12/2026
 
 <p align="center"><img src="docs/img/inicio.jpg" width="32%"> <img src="docs/img/radar.jpg" width="32%"> <img src="docs/img/curvas_ruta.jpg" width="32%"></p>
 
@@ -56,7 +56,7 @@ Navegador y cuaderno de rutas para moto, en Android. Te guía con voz, busca car
 
 Necesitas **Android 8.0 o superior**.
 
-1. Abre [MisRutas-beta-62.apk](MisRutas-beta-62.apk) y pulsa el botón de descarga (**Download raw file**).
+1. Abre [MisRutas-beta-63.apk](MisRutas-beta-63.apk) y pulsa el botón de descarga (**Download raw file**).
 2. Abre el `.apk` en el móvil y acepta instalar apps de origen desconocido.
 
 Ocupa unos 35 MB. Las versiones nuevas se instalan encima y conservan rutas, bases y ajustes. Si desinstalas la app, las rutas se borran: haz antes una [copia de seguridad](#copia-de-seguridad).
