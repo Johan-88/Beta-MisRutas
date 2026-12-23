@@ -1,15 +1,10 @@
 {
- "version": 61,
- "apk": "MisRutas-beta-61.apk",
- "bytes": 35101583,
- "sha256": "a445a477cd6131a086f9ce9d7afa04448dd4a5ab5ddf2be72f3fd7bf8c6f6e8e",
+ "version": 62,
+ "apk": "MisRutas-beta-62.apk",
+ "bytes": 36425406,
+ "sha256": "110ca63a1a884489da000dbf17253dc7644421b103bd29928b81dfa33774d7d9",
  "novedades": [
-  "Conducir en horizontal: centrar y zoom, arriba a la derecha.",
-  "Cono de detección ajustable: solo avisan los radares que entran en él, y se puede ver en el mapa.",
-  "No repite el primer aviso al hacer una rotonda.",
-  "\"Has pasado el radar\" suena antes, una sola vez y solo con radares.",
-  "El primer aviso ya no dice los metros: \"Atención, radar fijo\".",
-  "Radares de tramo: dice tu velocidad media y avisa si superas el límite.",
-  "Nuevos ajustes: margen sobre el límite, silenciar si vas bien de velocidad y silenciar en llamadas."
+  "Muchas más carreteras con curvas en el mapa: las suaves salen en amarillo fino al acercarte.",
+  "Nuevo ajuste \"Extremo\" en Tipo de ruta: marca también las que tienen pocas curvas, en amarillo claro con rayas rojas."
  ]
 }
