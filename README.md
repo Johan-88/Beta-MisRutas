@@ -61,14 +61,6 @@ Necesitas **Android 8.0 o superior**.
 
 Ocupa unos 35 MB. Las versiones nuevas se instalan encima y conservan rutas, bases y ajustes. Si desinstalas la app, las rutas se borran: haz antes una [copia de seguridad](#copia-de-seguridad).
 
-### Actualizaciones
-
-A partir de la versión 41, la app avisa sola cuando hay una beta nueva: mira una vez al día al abrirla, y nunca mientras navegas o grabas. También puedes mirarlo en **Ajustes > Buscar actualizaciones**.
-
-1. Toca **Actualizar**.
-2. La primera vez, Android pide permiso para instalar apps desde MisRutas. Actívalo; si la app se cierra, vuelve a abrirla y sigue sola.
-3. Al acabar la descarga, confirma la instalación.
-
 ## Primeros pasos
 
 1. Abre la app y acepta el permiso de ubicación.
@@ -82,7 +74,6 @@ A partir de la versión 41, la app avisa sola cuando hay una beta nueva: mira un
 |---|---|
 | Ubicación precisa, mientras se usa la app | Saber dónde estás y a qué velocidad vas. Imprescindible |
 | Notificaciones | Mostrar que está grabando o navegando, con su botón para parar |
-| Instalar apps | Poner las versiones nuevas. Solo se pide al actualizar |
 | Batería sin restricciones | Que Android no la cierre a mitad de ruta. Lo pide la primera vez que grabas |
 
 En **Ajustes > Permisos** se ve si falta alguno; tócalo para concederlo.
@@ -492,7 +483,6 @@ No incluye las bases de radares.
 - **Las rutas con conexión** se piden a un servidor público de OpenStreetMap, que recibe la salida, el destino y los puntos de paso. Para evitarlo, descarga tu zona y activa **Calcular en el móvil**.
 - **El mapa con conexión** baja las imágenes de los servidores de OpenStreetMap, que saben qué zona miras.
 - **El buscador**, con conexión, envía lo que escribes y tu posición aproximada (a un kilómetro) a [Photon](https://photon.komoot.io), un servicio gratuito y de código abierto. La lupa del teclado usa el servicio del propio Android. Sin conexión no se envía nada.
-- **Las actualizaciones** se miran una vez al día en esta página. Solo se lee qué versión hay; no se envía nada tuyo.
 - **Radares y límites** se consultan en el móvil, sin enviar tu posición.
 - **Batería:** si no grabas ni navegas, no queda nada en marcha al salir de la app. Grabando o navegando el GPS está siempre encendido; en trayectos largos, carga el móvil.
 
