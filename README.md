@@ -25,18 +25,19 @@ Navegador y cuaderno de rutas para moto, en Android. Te guía con voz, busca car
 7. [Rutas con curvas](#rutas-con-curvas)
 8. [Ruta circular](#ruta-circular)
 9. [Navegar](#navegar)
-10. [Crear una ruta a mano](#crear-una-ruta-a-mano)
-11. [Grabar](#grabar)
-12. [Mis rutas](#mis-rutas)
-13. [Exportar a otro GPS](#exportar-a-otro-gps)
-14. [Radares](#radares)
-15. [Ajustes, uno por uno](#ajustes-uno-por-uno)
-16. [Sin conexión](#sin-conexión)
-17. [Copia de seguridad](#copia-de-seguridad)
-18. [Privacidad, datos y batería](#privacidad-datos-y-batería)
-19. [Limitaciones](#limitaciones)
-20. [Problemas frecuentes](#problemas-frecuentes)
-21. [Créditos y licencias](#créditos-y-licencias)
+10. [Ir en grupo](#ir-en-grupo)
+11. [Crear una ruta a mano](#crear-una-ruta-a-mano)
+12. [Grabar](#grabar)
+13. [Mis rutas](#mis-rutas)
+14. [Exportar a otro GPS](#exportar-a-otro-gps)
+15. [Radares](#radares)
+16. [Ajustes, uno por uno](#ajustes-uno-por-uno)
+17. [Sin conexión](#sin-conexión)
+18. [Copia de seguridad](#copia-de-seguridad)
+19. [Privacidad, datos y batería](#privacidad-datos-y-batería)
+20. [Limitaciones](#limitaciones)
+21. [Problemas frecuentes](#problemas-frecuentes)
+22. [Créditos y licencias](#créditos-y-licencias)
 
 ## Qué hace
 
@@ -47,6 +48,7 @@ Navegador y cuaderno de rutas para moto, en Android. Te guía con voz, busca car
 - **Graba tu recorrido** al pulsar **Grabar**, también con la pantalla apagada.
 - **Crea y retoca rutas** sobre el mapa: por dónde pasar y qué sitios evitar.
 - **Sigue rutas guardadas** o importadas en GPX, y te ayuda a volver a ellas si te sales.
+- **Os enseña en el mapa** cuando vais en grupo, con el nombre y la distancia de cada uno.
 - **Avisa de radares**, con ruta o solo conduciendo.
 - **Muestra el límite de la vía** sin gastar datos. Es orientativo: [puede fallar o faltar](#límite-de-la-vía).
 - **Mapa detallado o sencillo**, y funciona sin conexión en las zonas que descargues.
@@ -74,6 +76,7 @@ Ocupa unos 35 MB. Las versiones nuevas se instalan encima y conservan rutas, bas
 |---|---|
 | Ubicación precisa, mientras se usa la app | Saber dónde estás y a qué velocidad vas. Imprescindible |
 | Notificaciones | Mostrar que está grabando o navegando, con su botón para parar |
+| Cámara | Leer el QR de un grupo. Es opcional |
 | Batería sin restricciones | Que Android no la cierre a mitad de ruta. Lo pide la primera vez que grabas |
 
 En **Ajustes > Permisos** se ve si falta alguno; tócalo para concederlo.
@@ -85,6 +88,7 @@ En **Ajustes > Permisos** se ve si falta alguno; tócalo para concederlo.
 | Elemento | Qué hace |
 |---|---|
 | **¿A dónde vamos?** | Busca un destino |
+| **Botón de personas** | Tu [grupo](#ir-en-grupo). En verde, si estás en uno |
 | **+ / −** | Acerca o aleja el mapa |
 | **Diana** | Centra el mapa en ti y quita la ruta dibujada |
 | **Conducir** | Pantalla de navegación sin ruta: velocidad, límite y radares |
@@ -208,6 +212,22 @@ Si Android cierra la app a mitad de camino, al abrirla te ofrece **Continuar**.
 La señal **puede no acertar o no salir**. No lee las señales de la carretera: los límites los apuntan los usuarios de OpenStreetMap, y pueden faltar, estar mal o haberse quedado viejos. Tampoco conoce las obras ni los límites variables o temporales.
 
 **Manda siempre la señal de la carretera.** Si ves un error, cualquiera puede corregirlo en [openstreetmap.org](https://www.openstreetmap.org); aquí llegará con una versión nueva de la app, porque los límites van guardados dentro.
+
+## Ir en grupo
+
+<p><img src="docs/img/grupo.jpg" width="220"> <img src="docs/img/grupo_lista.jpg" width="220"></p>
+
+Cada uno ve a los demás en el mapa, con su nombre, la distancia y la velocidad, también mientras navega. Si alguien se queda atrás o se pierde, sabéis dónde está.
+
+**Quien crea el grupo** necesita su propio Firebase, un servicio de Google que hace de buzón entre los móviles. Es gratis, no pide tarjeta y se prepara una sola vez, en unos 10 minutos. **Los demás no necesitan nada:** solo MisRutas y datos móviles.
+
+1. Quien lo crea sigue la guía, en la app (**Grupo > Cómo conseguirla**) o en [Ir en grupo, paso a paso](docs/grupo.md).
+2. Toca **Grupo > Crear un grupo** y enseña el QR.
+3. Los demás tocan **Grupo > Entrar leyendo el QR**. A quien no esté delante, mándale la invitación por mensaje: que la copie entera y toque **Grupo > Pegar una invitación**.
+
+- **En gris:** hace más de minuto y medio que no llega su posición, casi siempre por falta de cobertura. Se queda en el último sitio conocido.
+- **Para salir:** **Grupo > Salir del grupo**, o desde la notificación. Si se te olvida, se acaba solo a las 12 horas.
+- **Quien tenga el QR o la invitación puede ver dónde estáis** hasta que se acabe el grupo. Dáselo solo a quien vaya con vosotros.
 
 ## Crear una ruta a mano
 
@@ -483,6 +503,7 @@ No incluye las bases de radares.
 - **Las rutas con conexión** se piden a un servidor público de OpenStreetMap, que recibe la salida, el destino y los puntos de paso. Para evitarlo, descarga tu zona y activa **Calcular en el móvil**.
 - **El mapa con conexión** baja las imágenes de los servidores de OpenStreetMap, que saben qué zona miras.
 - **El buscador**, con conexión, envía lo que escribes y tu posición aproximada (a un kilómetro) a [Photon](https://photon.komoot.io), un servicio gratuito y de código abierto. La lupa del teclado usa el servicio del propio Android. Sin conexión no se envía nada.
+- **En un grupo** se comparten tu nombre, posición y velocidad con sus miembros. Van cifrados al Firebase de quien lo creó, y la clave está en el QR: Google no puede leerlos. Se guarda solo la última posición.
 - **Radares y límites** se consultan en el móvil, sin enviar tu posición.
 - **Batería:** si no grabas ni navegas, no queda nada en marcha al salir de la app. Grabando o navegando el GPS está siempre encendido; en trayectos largos, carga el móvil.
 
@@ -509,6 +530,7 @@ No incluye las bases de radares.
 | Se corta el principio de la voz | Sube el retardo |
 | No hay voz | Instala la voz en español en los ajustes de texto a voz del móvil |
 | No encuentro una dirección | Prueba solo con la calle y el pueblo, o toca la lupa del teclado |
+| No veo a alguien del grupo | Comprueba que tiene datos y ubicación, y que no ha salido. Para lo demás, mira la [guía](docs/grupo.md#si-no-funciona) |
 | No calcula la ruta | Revisa la conexión o descarga la zona |
 | Da demasiado rodeo | Cambia **Muchas curvas** por **Con curvas** |
 | No salen las carreteras con curvas | Acerca más el mapa |
