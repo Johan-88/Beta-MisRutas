@@ -10,7 +10,7 @@ Navegador y cuaderno de rutas para moto, en Android. Te guía con voz, busca car
 
 > **Es una versión de prueba**: puede tener fallos. Si encuentras uno, di qué estabas haciendo, el modelo de móvil y su versión de Android, y añade una captura si puedes.
 
-**Descargar:** [MisRutas.apk](MisRutas.apk) · 25/12/2026
+**Descargar:** [MisRutas.apk](MisRutas.apk) · versión 2.1.9 · 25/12/2026
 
 <p align="center"><img src="docs/img/inicio.jpg" width="32%"> <img src="docs/img/radar.jpg" width="32%"> <img src="docs/img/curvas_ruta.jpg" width="32%"></p>
 
@@ -41,17 +41,18 @@ Navegador y cuaderno de rutas para moto, en Android. Te guía con voz, busca car
 
 ## Qué hace
 
-- **Busca al escribir:** los pueblos y calles de España, y muchos números, van dentro de la app y no necesitan conexión.
+- **Busca al escribir:** los pueblos y calles de España, y muchos números, van dentro de la app y no necesitan conexión. Los de los demás países se descargan.
 - **Navega** con indicaciones en pantalla y por voz, y recalcula si te sales.
 - **Busca carreteras con curvas**, en dos niveles, y evita los pueblos cuando hay otro camino.
 - **Hace rutas circulares** de los kilómetros que elijas.
 - **Graba tu recorrido** al pulsar **Grabar**, también con la pantalla apagada.
-- **Crea y retoca rutas** sobre el mapa: por dónde pasar y qué sitios evitar.
+- **Crea y retoca rutas** sobre el mapa: por dónde pasar, qué sitios evitar, dónde cortarla y cómo volver a la salida o a casa.
 - **Sigue rutas guardadas** o importadas en GPX, y te ayuda a volver a ellas si te sales.
 - **Os enseña en el mapa** cuando vais en grupo, con el nombre y la distancia de cada uno.
 - **Avisa de radares**, con ruta o solo conduciendo.
 - **Muestra el límite de la vía** sin gastar datos. Es orientativo: [puede fallar o faltar](#límite-de-la-vía).
-- **Mapa detallado o sencillo**, y funciona sin conexión en las zonas que descargues.
+- **Mapa detallado o sencillo**, con las carreteras destacadas y colores de día y de noche.
+- **Funciona sin conexión en toda Europa:** descargas solo lo que necesitas de [44 países](#sin-conexión).
 - **Exporta GPX** en varios formatos para otros GPS.
 
 ## Instalación
@@ -112,7 +113,8 @@ Toca **¿A dónde vamos?** y empieza a escribir. Los resultados salen con cada l
 |---|---|---|
 | Tus favoritos y recientes | Tu móvil | Sí |
 | Pueblos, barrios, calles y números de España | La app | Sí |
-| Hoteles, gasolineras, estaciones, sitios de interés, otros países | Un servicio gratuito de internet | No |
+| Pueblos, calles y números de otros países | Lo que [descargues](#sin-conexión) o, si no, internet | Sí, descargados |
+| Hoteles, gasolineras, estaciones y otros sitios | Un servicio gratuito de internet | No |
 | Coordenadas, como `41.93, 2.25` | Lo que escribes | Sí |
 
 - **Un número:** escríbelo detrás de la calle. Si no consta, lo dice y te lleva a la calle.
@@ -147,7 +149,7 @@ Las dos últimas:
 - Tardan más en calcularse que una ruta rápida.
 - Buscan carreteras solo si entre los dos puntos hay más de 10 km en línea recta. Por debajo, eligen la más entretenida entre las alternativas normales.
 
-**De dónde salen las curvas.** La app lleva un análisis de las carreteras asfaltadas de España: mide cuánto giran cada pocos metros y descarta lo que está dentro de un pueblo. Son unos 28.000 km de tramos con curvas y no necesitan conexión.
+**De dónde salen las curvas.** La app lleva un análisis de las carreteras asfaltadas de España: mide cuánto giran cada pocos metros y descarta lo que está dentro de un pueblo. Son unos 28.000 km de tramos con curvas y no necesitan conexión. Para los demás países de Europa, descarga sus **Curvas** en [Sin conexión](#sin-conexión).
 
 <p><img src="docs/img/curvas_mapa.jpg" width="220"> <img src="docs/img/curvas_ruta.jpg" width="220"></p>
 
@@ -158,6 +160,7 @@ Las dos últimas:
 | 🟡 Amarillo | Moderadas |
 | 🟠 Naranja | Bastantes |
 | 🔴 Rojo | Muchas |
+| 🟡 Amarillo claro con rayas rojas | Pocas. Solo si activas **Extremo** y acercas el mapa |
 
 Hay que acercar un poco el mapa para que aparezcan. La línea verde discontinua es otra cosa: tramos vigilados con radar móvil.
 
@@ -211,7 +214,7 @@ Si Android cierra la app a mitad de camino, al abrirla te ofrece **Continuar**.
 
 La señal **puede no acertar o no salir**. No lee las señales de la carretera: los límites los apuntan los usuarios de OpenStreetMap, y pueden faltar, estar mal o haberse quedado viejos. Tampoco conoce las obras ni los límites variables o temporales.
 
-**Manda siempre la señal de la carretera.** Si ves un error, cualquiera puede corregirlo en [openstreetmap.org](https://www.openstreetmap.org); aquí llegará con una versión nueva de la app, porque los límites van guardados dentro.
+**Manda siempre la señal de la carretera.** Si ves un error, cualquiera puede corregirlo en [openstreetmap.org](https://www.openstreetmap.org); aquí llegará con una versión nueva de la app o, en los países que descargas, al volver a prepararlos.
 
 ## Ir en grupo
 
@@ -247,9 +250,22 @@ Con la **lupa** de arriba buscas pueblos, puertos o sitios por su nombre.
 | **Tipo** | Rápida, con curvas, sin peajes… |
 | **Guardar** | La guarda y te deja ponerle nombre |
 | **Sitios** | Elige qué [sitios de interés](#sitios-de-interés) se ven |
-| **Volver** | Cierra la vuelta hasta la salida |
+| **Puntos** | [Lista de los puntos](#puntos-cortar-y-volver), con los kilómetros de cada uno |
+| **Volver** | Vuelve a la salida o a casa |
 
 <br clear="right">
+
+### Puntos, cortar y volver
+
+<p><img src="docs/img/puntos.jpg" width="220"> <img src="docs/img/punto.jpg" width="220"> <img src="docs/img/volver.jpg" width="220"></p>
+
+Toca **Puntos** para ver la lista, o un punto en el mapa, y elige:
+
+- **Cortar la ruta aquí:** quita todos los puntos que vienen después. Sirve para acortar una ruta o rehacer el final.
+- **Volver desde aquí:** quita lo que viene después y vuelve a la salida o a casa.
+- **Quitar este punto:** solo ese.
+
+Con **Volver** cierras la ruta desde el último punto, **a la salida** o **a casa**. Si el tipo de ruta es con curvas, puedes elegir que la vuelta sea por lo más rápido o también con curvas. Para volver a casa, guárdala antes como favorito con el nombre **Casa**.
 
 ### Sitios de interés
 
@@ -259,7 +275,7 @@ Al crear una ruta se ven los **puertos de montaña**. Con **Sitios** puedes acti
 
 - **Si hay muchos** salen como puntos de color: acerca el mapa para ver los iconos y poder tocarlos. Si lo alejas mucho, se ocultan.
 - **En el mapa principal:** activa **Ver también en el mapa principal** en **Ajustes > Sitios de interés**. Navegando no salen.
-- Los datos son de OpenStreetMap, van dentro de la app y solo hay de España. Para otros países, usa la lupa, que necesita conexión.
+- **De dónde salen:** son datos de OpenStreetMap. Los de España van dentro de la app; los de otros países se [descargan](#sin-conexión).
 
 ### Retocar una ruta
 
@@ -270,7 +286,7 @@ Sirve para cualquier ruta: una recién calculada, con **Modificar**; una guardad
 - **Pasar por un sitio:** pon la mirilla encima y toca el mapa o **Intercalar**.
 - **No pasar por un sitio:** pon la mirilla encima y toca **Evitar**. Sale una ✕ y la ruta busca otro camino, a más de unos 150 metros. Si no lo hay, lo dice y se queda como estaba.
 - **Mover** un punto o una ✕: mantenlo pulsado y arrástralo.
-- **Quitarlo:** tócalo. En el primer punto, además, puedes cerrar la ruta volviendo a la salida.
+- **Quitarlo:** tócalo. Ahí también puedes [cortar la ruta o volver](#puntos-cortar-y-volver).
 
 Solo se vuelve a calcular el trozo que tocas; el resto se queda igual. En las rutas con curvas verás más puntos de los que has puesto: son los que sujetan las carreteras elegidas. Puedes moverlos o quitarlos.
 
@@ -397,7 +413,7 @@ Los cambios se guardan solos.
   - *Nada:* solo indica a qué distancia estás.
 - **Mapa:** se elige entre dos ([ejemplo](#mapa-detallado-o-sencillo)).
   - *Detallado:* el de siempre, con caminos, edificios e iconos.
-  - *Sencillo:* fondos planos, con carreteras, pueblos, agua, bosque y puertos de montaña. Usa los mapas descargados, también con cobertura, así que no gasta datos. Fuera de las zonas descargadas se ve el detallado.
+  - *Sencillo:* fondos planos y [carreteras destacadas](#colores-del-mapa-sencillo), con pueblos, agua, bosque y puertos de montaña. Usa los mapas descargados, también con cobertura, así que no gasta datos. Fuera de las zonas descargadas se ve el detallado.
 - **Mapa oscuro:** automático (cuando se pone el sol), siempre o nunca.
 - **Voz:** ver abajo.
 - **Calcular en el móvil:** no usa internet para las rutas si la zona está descargada.
@@ -411,6 +427,23 @@ El mismo sitio con los dos:
 <p><img src="docs/img/detallado.jpg" width="220"> <img src="docs/img/sencillo.jpg" width="220"></p>
 
 El sencillo necesita el mapa de la zona [descargado](#sin-conexión).
+
+#### Colores del mapa sencillo
+
+De día y de noche, lejos y cerca. Cambia solo cuando se pone el sol, o lo fijas en **Mapa oscuro**.
+
+<p><img src="docs/img/sencillo_dia.jpg" width="200"> <img src="docs/img/sencillo_noche.jpg" width="200"> <img src="docs/img/sencillo_dia_cerca.jpg" width="200"> <img src="docs/img/sencillo_noche_cerca.jpg" width="200"></p>
+
+| Carretera | De día | De noche |
+|---|---|---|
+| Autopistas y autovías | Naranja | Naranja |
+| Principales y nacionales | Amarillo | Amarillo |
+| Secundarias y comarcales | Blanco con borde negro | Blanco |
+| Locales | Blanco con borde más fino | Gris claro |
+| Calles | Blanco con borde gris | Gris |
+| Pistas y caminos, solo de cerca | Blanco, muy finas | Gris oscuro |
+
+El bosque sale en verde, el agua en azul y los puertos de montaña en marrón (de noche, en tono arena). Encima van los colores de la app: en azul la ruta que estás creando, y de amarillo a rojo las [carreteras con curvas](#rutas-con-curvas).
 
 #### Voz
 
@@ -492,18 +525,30 @@ Siguiendo una ruta no se usa ni se dibuja: avisan los radares que hay en ella.
 
 ## Sin conexión
 
-<img src="docs/img/sin_conexion.jpg" width="220" align="right">
+<p><img src="docs/img/sin_conexion.jpg" width="220"> <img src="docs/img/descargas_paises.jpg" width="220"> <img src="docs/img/descargas_regiones.jpg" width="220"> <img src="docs/img/descargas_todo.jpg" width="220"></p>
 
-En **Ajustes > Mapas y rutas sin conexión** hay dos tipos de descarga. Para navegar sin cobertura hacen falta **las dos** de tu zona:
+En **Ajustes > Mapas y rutas sin conexión** eliges primero qué quieres y después el país. Los países grandes van también por regiones.
 
-- **Mapas:** el dibujo, por comunidades. De 13 a 203 MB cada uno.
-- **Cálculo de rutas:** los datos para calcularlas en el móvil, por zonas grandes.
+| Descarga | Para qué sirve | España |
+|---|---|---|
+| **Mapas** | Ver el mapa sin cobertura y usar el [sencillo](#colores-del-mapa-sencillo) | Se descarga |
+| **Rutas** | Calcular rutas sin cobertura. Van por cuadrados grandes, que comparten los países vecinos | Se descarga |
+| **Direcciones** | Buscar pueblos y calles | En la app |
+| **Números** | Los números de esas calles | En la app |
+| **Curvas** | Ver las carreteras con curvas y calcular rutas que pasen por ellas | En la app |
+| **Límites de velocidad** | La señal del límite al navegar | En la app |
+| **Sitios de interés** | Puertos, miradores, castillos… | En la app |
 
-Toca una para descargarla. Si ya la tienes, puedes actualizarla o borrarla.
+- **Para navegar sin cobertura** hacen falta **Mapas** y **Rutas** de tu zona. Al descargar un mapa te ofrece también sus rutas.
+- **Todo lo de un país** lo baja todo de una vez.
+- **Ocupan** poco, menos los mapas y las rutas: casi todos los mapas están por debajo de 600 MB, aunque los de Noruega, Polonia e Inglaterra pasan de 1 GB. Cada cuadrado de rutas, hasta 255 MB. Se ve el tamaño antes de descargar; mejor con wifi.
+- **Para actualizar o borrar** una descarga, vuelve a tocarla.
 
-Al perder la cobertura cambia sola al mapa descargado. Los radares, los límites, las carreteras con curvas y el buscador de pueblos y calles funcionan siempre sin conexión. Los hoteles, gasolineras y demás sitios sí la necesitan.
+**Países:** España, Albania, Alemania, Andorra, Austria, Bélgica, Bielorrusia, Bosnia y Herzegovina, Bulgaria, Chipre, Croacia, Dinamarca, Eslovaquia, Eslovenia, Estonia, Finlandia, Francia, Grecia, Hungría, Irlanda, Islandia, Italia, Kosovo, Letonia, Liechtenstein, Lituania, Luxemburgo, Macedonia del Norte, Malta, Moldavia, Mónaco, Montenegro, Noruega, Países Bajos, Polonia, Portugal, Reino Unido, República Checa, Rumanía, Serbia, Suecia, Suiza, Turquía y Ucrania. ¿Falta el tuyo? Toca **Pide tu país aquí**.
 
-<br clear="right">
+Las ciudades se pueden buscar también en español: Múnich, Florencia, Atenas, Varsovia…
+
+Al perder la cobertura cambia sola al mapa descargado. Los radares y todo lo que tengas en la app o descargado funcionan siempre sin conexión. Los hoteles, gasolineras y demás sitios sí la necesitan. Con internet, el mapa, el buscador y las rutas funcionan en todas partes sin descargar nada.
 
 ## Copia de seguridad
 
@@ -521,13 +566,14 @@ No incluye las bases de radares.
 - **El mapa con conexión** baja las imágenes de los servidores de OpenStreetMap, que saben qué zona miras.
 - **El buscador**, con conexión, envía lo que escribes y tu posición aproximada (a un kilómetro) a [Photon](https://photon.komoot.io), un servicio gratuito y de código abierto. La lupa del teclado usa el servicio del propio Android. Sin conexión no se envía nada.
 - **En un grupo** se comparten tu nombre, posición y velocidad con sus miembros. Van cifrados al Firebase de quien lo creó, y la clave está en el QR: Google no puede leerlos. Se guarda solo la última posición.
+- **Las descargas** vienen de GitHub, [mapsforge](https://download.mapsforge.org) y [BRouter](https://brouter.de), que saben qué archivo bajas.
 - **Radares y límites** se consultan en el móvil, sin enviar tu posición.
 - **Batería:** si no grabas ni navegas, no queda nada en marcha al salir de la app. Grabando o navegando el GPS está siempre encendido; en trayectos largos, carga el móvil.
 
 ## Limitaciones
 
-- Las curvas, los límites de la vía y el buscador sin conexión cubren solo España.
-- No todas las calles tienen números, y puede faltar alguna.
+- Las curvas, los límites de la vía y los sitios de interés cubren Europa. Fuera de España hay que [descargarlos](#sin-conexión).
+- No todas las calles tienen números, y puede faltar alguna. Depende mucho del país.
 - Un tramo con muchas curvas no garantiza buen asfalto, vistas ni poco tráfico.
 - El servidor de rutas es gratuito y a veces va lento o no responde.
 - Los límites de la vía son orientativos: dependen de lo que hayan apuntado los usuarios de OpenStreetMap.
