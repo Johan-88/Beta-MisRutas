@@ -2,7 +2,6 @@
 Se puede lanzar las veces que haga falta: salta lo que ya está y no ha cambiado."""
 import concurrent.futures, email.utils, json, os, subprocess, sys, datetime
 
-LISTA = "https://raw.githubusercontent.com/Johan-88/Beta-MisRutas/datos/catalogo.json"
 REPO, SALTO = os.environ["GITHUB_REPOSITORY"], "mapas"
 TEXTO = ("Copia de los mapas y las rutas que MisRutas descarga para funcionar sin conexión. No hace falta bajarlos a mano: "
          "se hace desde la app, en **Ajustes > Mapas y rutas sin conexión**.\n\n"
@@ -38,14 +37,19 @@ def copia(nombre, url, hay):
         if os.path.exists(nombre): os.remove(nombre)
 
 def main():
-    r = curl("-m", "60", LISTA); r.check_returncode()
+    # Con el permiso de la tarea: la descarga pública a veces rechaza a los ordenadores de GitHub, que comparten dirección
+    r = gh("api", f"repos/{REPO}/contents/catalogo.json?ref=datos", "-H", "Accept: application/vnd.github.raw+json")
+    if r.returncode: sys.exit("No se ha podido leer la lista: " + r.stderr)
     todo = {x[3]: x[4] for x in json.loads(r.stdout)["datos"] if x[0] in "mr"}
     v = gh("api", f"repos/{REPO}/releases/tags/{SALTO}")
+    if v.returncode and "404" not in v.stderr: sys.exit("No se ha podido mirar la Release: " + v.stderr)
     if v.returncode:
         n = gh("release", "create", SALTO, "--title", "Mapas", "--notes", TEXTO, "--prerelease", "--latest=false", "-R", REPO)
         if n.returncode: sys.exit("No se ha podido crear la Release: " + n.stderr)
-        v = gh("api", f"repos/{REPO}/releases/tags/{SALTO}"); v.check_returncode()
-    a = gh("api", "--paginate", f"repos/{REPO}/releases/{json.loads(v.stdout)['id']}/assets?per_page=100", "--jq", ".[] | {name, size, updated_at, state}"); a.check_returncode()
+        v = gh("api", f"repos/{REPO}/releases/tags/{SALTO}")
+        if v.returncode: sys.exit("No se encuentra la Release: " + v.stderr)
+    a = gh("api", "--paginate", f"repos/{REPO}/releases/{json.loads(v.stdout)['id']}/assets?per_page=100", "--jq", ".[] | {name, size, updated_at, state}")
+    if a.returncode: sys.exit("No se ha podido ver qué hay copiado: " + a.stderr)
     hay = {x["name"]: x for x in map(json.loads, a.stdout.splitlines()) if x["state"] == "uploaded"}
     mal, n = [], 0
     with concurrent.futures.ThreadPoolExecutor(3) as e:
