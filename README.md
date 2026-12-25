@@ -10,7 +10,7 @@ Navegador y cuaderno de rutas para moto, en Android. Te guía con voz, busca car
 
 > **Es una versión de prueba**: puede tener fallos. Si encuentras uno, di qué estabas haciendo, el modelo de móvil y su versión de Android, y añade una captura si puedes.
 
-**Descargar:** [MisRutas.apk](MisRutas.apk) · 24/12/2026
+**Descargar:** [MisRutas.apk](MisRutas.apk) · 25/12/2026
 
 <p align="center"><img src="docs/img/inicio.jpg" width="32%"> <img src="docs/img/radar.jpg" width="32%"> <img src="docs/img/curvas_ruta.jpg" width="32%"></p>
 
@@ -235,6 +235,8 @@ Cada uno ve a los demás en el mapa, con su nombre, la distancia y la velocidad,
 
 En **Crear > Punto a punto en el mapa**. Mueve el mapa hasta poner la mirilla sobre la carretera y toca el mapa, o el botón **Punto**. La ruta sigue las carreteras entre un punto y el siguiente y respeta los sentidos prohibidos.
 
+Con la **lupa** de arriba buscas pueblos, puertos o sitios por su nombre.
+
 | Botón | Qué hace |
 |---|---|
 | **Flecha** | Sale; si hay cambios, pregunta |
@@ -244,8 +246,20 @@ En **Crear > Punto a punto en el mapa**. Mueve el mapa hasta poner la mirilla so
 | **Evitar** | Hace que no pase por la mirilla |
 | **Tipo** | Rápida, con curvas, sin peajes… |
 | **Guardar** | La guarda y te deja ponerle nombre |
+| **Sitios** | Elige qué [sitios de interés](#sitios-de-interés) se ven |
+| **Volver** | Cierra la vuelta hasta la salida |
 
 <br clear="right">
+
+### Sitios de interés
+
+<p><img src="docs/img/sitios.jpg" width="220"> <img src="docs/img/anadir.jpg" width="220"> <img src="docs/img/sitios_mapa.jpg" width="220"></p>
+
+Al crear una ruta se ven los **puertos de montaña**. Con **Sitios** puedes activar también miradores, castillos, monasterios, cascadas, museos, playas y más. Tócalo en el mapa, o búscalo con la lupa, y elige **Añadir al final** o **Intercalar**.
+
+- **Si hay muchos** salen como puntos de color: acerca el mapa para ver los iconos y poder tocarlos. Si lo alejas mucho, se ocultan.
+- **En el mapa principal:** activa **Ver también en el mapa principal** en **Ajustes > Sitios de interés**. Navegando no salen.
+- Los datos son de OpenStreetMap, van dentro de la app y solo hay de España. Para otros países, usa la lupa, que necesita conexión.
 
 ### Retocar una ruta
 
@@ -280,7 +294,9 @@ Las rutas se guardan con la fecha y la hora. Las de menos de 50 metros se descar
 
 <p><img src="docs/img/rutas.jpg" width="220"> <img src="docs/img/ficha.jpg" width="220"> <img src="docs/img/estadisticas.jpg" width="220"></p>
 
-Busca por nombre o fecha y filtra entre grabadas y creadas. Arriba, el gráfico abre las **estadísticas** y el **+** importa uno o varios GPX.
+Busca por nombre o fecha y filtra entre grabadas, creadas e importadas. Arriba, el gráfico abre las **estadísticas** y el **+** importa uno o varios GPX.
+
+A la derecha de cada ruta, **✓** la marca como hecha y **♥** como me gusta; otro toque lo quita. Las grabadas ya cuentan como hechas. Debajo de las pestañas puedes ver solo las **pendientes**, las **hechas** o las **favoritas**.
 
 Al tocar una ruta se ven la distancia, el tiempo, la media, los metros subidos y las gráficas de altitud y velocidad. Además:
 
@@ -291,10 +307,11 @@ Al tocar una ruta se ven la distancia, el tiempo, la media, los metros subidos y
 | **Editar / Crear una ruta a partir de esta** | La abre en el editor |
 | **Cambiar el nombre** | Vacío vuelve a mostrar la fecha |
 | **Exportar o compartir** | Ver el apartado siguiente |
+| **Es de otra persona / La grabé yo** | La cambia entre importadas y grabadas |
 | **Unificar las de este día** | Crea una ruta con todas las grabadas ese día. Las originales se quedan |
 | **Borrar** | No se puede deshacer |
 
-Las estadísticas cuentan solo las grabadas e importadas.
+Las estadísticas cuentan las grabadas y las importadas que marques como hechas.
 
 ## Exportar a otro GPS
 
