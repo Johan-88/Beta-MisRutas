@@ -1,0 +1,16 @@
+name: Copiar mapas
+# Solo a mano, con el botón "Run workflow"
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency: mapas
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copiar los mapas y las rutas
+        run: mkdir -p /tmp/mapas && cd /tmp/mapas && python3 "$GITHUB_WORKSPACE/.github/tareas/mapas.py"
+        env:
+          GH_TOKEN: ${{ github.token }}
