@@ -1,6 +1,9 @@
 name: Copiar mapas
-# Solo a mano, con el botón "Run workflow"
-on: workflow_dispatch
+# Sola el día 5 de cada mes, de madrugada, o a mano con el botón "Run workflow"
+on:
+  schedule:
+    - cron: '23 2 5 * *'
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency: mapas
@@ -14,8 +17,18 @@ jobs:
         with:
           ref: datos
           path: datos
-      - name: Copiar los mapas, las rutas y los datos
+      - name: Copiar lo que haya cambiado
         run: mkdir -p /tmp/mapas && cd /tmp/mapas && python3 "$GITHUB_WORKSPACE/.github/tareas/mapas.py"
         env:
           GH_TOKEN: ${{ github.token }}
           DATOS: ${{ github.workspace }}/datos
+      - name: Poner al día la lista de la app
+        if: ${{ !cancelled() }}
+        working-directory: datos
+        run: |
+          git config user.name ElJineteDelVientoDev
+          git config user.email 24281252+ElJineteDelVientoDev@users.noreply.github.com
+          git add catalogo.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Mapas y rutas del mes [skip ci]"
+          git pull -q --rebase && git push -q
