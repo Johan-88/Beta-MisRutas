@@ -27,6 +27,12 @@ def cabecera(url):
         if k.lower() == "last-modified": cuando = email.utils.parsedate_to_datetime(v.strip())
     return tam, cuando
 
+def huella(ruta):
+    h = hashlib.sha256()
+    with open(ruta, "rb") as f:
+        while b := f.read(1 << 20): h.update(b)
+    return "sha256:" + h.hexdigest()
+
 def sube(nombre):
     for espera in (0, 60, 180):
         time.sleep(espera); turno("subir", 1.5)
@@ -46,6 +52,8 @@ def copia(nombre, url, hay):
         if nombre.endswith(".map"):
             with open(nombre, "rb") as f:
                 if f.read(20) != b"mapsforge binary OSM": return nombre, "FALLO: no es un mapa"
+        # Con fecha nueva pero igual por dentro, no se repite
+        if ya and ya["digest"] == huella(nombre): return nombre, "ya estaba"
         return nombre, sube(nombre)
     finally:
         if os.path.exists(nombre): os.remove(nombre)
@@ -54,8 +62,7 @@ def dato(nombre, ruta, hay):
     """Un archivo de la rama "datos". Se llaman igual en varias carpetas, así que el nombre lleva la carpeta delante."""
     origen = os.path.join(DATOS, ruta)
     if not os.path.exists(origen): return nombre, "FALLO: no está en datos"
-    with open(origen, "rb") as f: huella = "sha256:" + hashlib.sha256(f.read()).hexdigest()
-    if nombre in hay and hay[nombre]["digest"] == huella: return nombre, "ya estaba"
+    if nombre in hay and hay[nombre]["digest"] == huella(origen): return nombre, "ya estaba"
     try:
         shutil.copyfile(origen, nombre)
         return nombre, sube(nombre)
