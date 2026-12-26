@@ -10,7 +10,12 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - name: Copiar los mapas y las rutas
+      - uses: actions/checkout@v4
+        with:
+          ref: datos
+          path: datos
+      - name: Copiar los mapas, las rutas y los datos
         run: mkdir -p /tmp/mapas && cd /tmp/mapas && python3 "$GITHUB_WORKSPACE/.github/tareas/mapas.py"
         env:
           GH_TOKEN: ${{ github.token }}
+          DATOS: ${{ github.workspace }}/datos
