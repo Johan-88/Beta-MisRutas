@@ -10,7 +10,7 @@ Navegador y cuaderno de rutas para moto, en Android. Te guía con voz, busca car
 
 > **Es una versión de prueba**: puede tener fallos. Si encuentras uno, di qué estabas haciendo, el modelo de móvil y su versión de Android, y añade una captura si puedes.
 
-**Descargar:** [MisRutas.apk](MisRutas.apk) · versión 2.1.9 · 25/12/2026
+**Descargar:** [MisRutas.apk](MisRutas.apk) · versión 2.2.0 · 26/12/2026
 
 <p align="center"><img src="docs/img/inicio.jpg" width="32%"> <img src="docs/img/radar.jpg" width="32%"> <img src="docs/img/curvas_ruta.jpg" width="32%"></p>
 
